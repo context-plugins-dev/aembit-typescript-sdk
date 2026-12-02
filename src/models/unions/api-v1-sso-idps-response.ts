@@ -1,0 +1,38 @@
+import * as s from "../../core/validation/index.js";
+import type { Schema } from "../../core/validation/schema.js";
+import {
+  oidcIdentityProviderDtoInternalSchema,
+  oidcIdentityProviderDtoSchema,
+  type OidcIdentityProviderDto,
+} from "../oidc-identity-provider-dto.js";
+import {
+  samlIdentityProviderDtoInternalSchema,
+  samlIdentityProviderDtoSchema,
+  type SamlIdentityProviderDto,
+} from "../saml-identity-provider-dto.js";
+import {
+  ssoIdentityProviderDtoInternalSchema,
+  ssoIdentityProviderDtoSchema,
+  type SsoIdentityProviderDto,
+} from "./sso-identity-provider-dto.js";
+
+/** Individual SSO Identity Provider */
+export type ApiV1SsoIdpsResponse = SsoIdentityProviderDto | SamlIdentityProviderDto | OidcIdentityProviderDto;
+
+export const apiV1SsoIdpsResponseInternalSchema: Schema<ApiV1SsoIdpsResponse> = s.of<ApiV1SsoIdpsResponse>(
+  s.union([
+    s.lazy(() => ssoIdentityProviderDtoInternalSchema),
+    s.lazy(() => samlIdentityProviderDtoInternalSchema),
+    s.lazy(() => oidcIdentityProviderDtoInternalSchema),
+  ]),
+);
+
+export const apiV1SsoIdpsResponseSchema: Schema<ApiV1SsoIdpsResponse> = s.lazySchema(() =>
+  s.of<ApiV1SsoIdpsResponse>(
+    s.union([
+      s.lazy(() => ssoIdentityProviderDtoSchema),
+      s.lazy(() => samlIdentityProviderDtoSchema),
+      s.lazy(() => oidcIdentityProviderDtoSchema),
+    ]),
+  ),
+);

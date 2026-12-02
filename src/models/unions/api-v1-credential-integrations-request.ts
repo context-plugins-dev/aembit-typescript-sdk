@@ -1,0 +1,51 @@
+import * as s from "../../core/validation/index.js";
+import type { Schema } from "../../core/validation/schema.js";
+import {
+  awsIamRoleCpiDtoInternalSchema,
+  awsIamRoleCpiDtoSchema,
+  type AwsIamRoleCpiDto,
+} from "../aws-iam-role-cpi-dto.js";
+import {
+  azureEntraFederationCredentialProviderIntegrationDtoInternalSchema,
+  azureEntraFederationCredentialProviderIntegrationDtoSchema,
+  type AzureEntraFederationCredentialProviderIntegrationDto,
+} from "../azure-entra-federation-credential-provider-integration-dto.js";
+import {
+  gitLabCredentialProviderIntegrationDtoInternalSchema,
+  gitLabCredentialProviderIntegrationDtoSchema,
+  type GitLabCredentialProviderIntegrationDto,
+} from "../git-lab-credential-provider-integration-dto.js";
+import {
+  credentialProviderIntegrationDtoInternalSchema,
+  credentialProviderIntegrationDtoSchema,
+  type CredentialProviderIntegrationDto,
+} from "./credential-provider-integration-dto.js";
+
+/** Individual Credential Provider Integration */
+export type ApiV1CredentialIntegrationsRequest =
+  | CredentialProviderIntegrationDto
+  | GitLabCredentialProviderIntegrationDto
+  | AwsIamRoleCpiDto
+  | AzureEntraFederationCredentialProviderIntegrationDto;
+
+export const apiV1CredentialIntegrationsRequestInternalSchema: Schema<ApiV1CredentialIntegrationsRequest> =
+  s.of<ApiV1CredentialIntegrationsRequest>(
+    s.union([
+      s.lazy(() => credentialProviderIntegrationDtoInternalSchema),
+      s.lazy(() => gitLabCredentialProviderIntegrationDtoInternalSchema),
+      s.lazy(() => awsIamRoleCpiDtoInternalSchema),
+      s.lazy(() => azureEntraFederationCredentialProviderIntegrationDtoInternalSchema),
+    ]),
+  );
+
+export const apiV1CredentialIntegrationsRequestSchema: Schema<ApiV1CredentialIntegrationsRequest> =
+  s.lazySchema(() =>
+    s.of<ApiV1CredentialIntegrationsRequest>(
+      s.union([
+        s.lazy(() => credentialProviderIntegrationDtoSchema),
+        s.lazy(() => gitLabCredentialProviderIntegrationDtoSchema),
+        s.lazy(() => awsIamRoleCpiDtoSchema),
+        s.lazy(() => azureEntraFederationCredentialProviderIntegrationDtoSchema),
+      ]),
+    ),
+  );
