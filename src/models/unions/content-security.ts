@@ -12,17 +12,17 @@ import {
 } from "./content-security-dto.js";
 
 /** Individual Content Security */
-export type ContentSecurity = ContentSecurityDto | CrowdStrikeAidrContentSecurityDto;
+export type ContentSecurity = CrowdStrikeAidrContentSecurityDto | ContentSecurityDto;
 
 export const contentSecurityInternalSchema: Schema<ContentSecurity> = s.of<ContentSecurity>(
   s.union([
-    s.lazy(() => contentSecurityDtoInternalSchema),
     s.lazy(() => crowdStrikeAidrContentSecurityDtoInternalSchema),
+    s.lazy(() => contentSecurityDtoInternalSchema),
   ]),
 );
 
 export const contentSecuritySchema: Schema<ContentSecurity> = s.lazySchema(() =>
   s.of<ContentSecurity>(
-    s.union([s.lazy(() => contentSecurityDtoSchema), s.lazy(() => crowdStrikeAidrContentSecurityDtoSchema)]),
+    s.union([s.lazy(() => crowdStrikeAidrContentSecurityDtoSchema), s.lazy(() => contentSecurityDtoSchema)]),
   ),
 );

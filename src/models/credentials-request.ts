@@ -1,15 +1,21 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import {
-  clientWorkloadDetails1AembitEdgeCredentialsApiSchema,
-  type ClientWorkloadDetails1AembitEdgeCredentialsApi,
-} from "./client-workload-details1-aembit-edge-credentials-api.js";
-import { connectionMetadata1Schema, type ConnectionMetadata1 } from "./connection-metadata1.js";
+  clientWorkloadDetailsCredentialsRequestSchema,
+  type ClientWorkloadDetailsCredentialsRequest,
+} from "./client-workload-details-credentials-request.js";
 import {
-  credentialProviderTypes2Schema,
-  type CredentialProviderTypes2,
-} from "./credential-provider-types2.js";
-import { serverWorkloadDetails1Schema, type ServerWorkloadDetails1 } from "./server-workload-details1.js";
+  connectionMetadataCredentialsRequestSchema,
+  type ConnectionMetadataCredentialsRequest,
+} from "./connection-metadata-credentials-request.js";
+import {
+  credentialProviderTypesCredentialsRequestSchema,
+  type CredentialProviderTypesCredentialsRequest,
+} from "./credential-provider-types-credentials-request.js";
+import {
+  serverWorkloadDetailsCredentialsRequestSchema,
+  type ServerWorkloadDetailsCredentialsRequest,
+} from "./server-workload-details-credentials-request.js";
 
 /** Request payload for retrieving credentials for a Client Workload */
 export type CredentialsRequest = {
@@ -20,22 +26,22 @@ export type CredentialsRequest = {
    * service account token, OIDC identity token, or cloud instance attestation data). These fields
    * are evaluated as part of access policy matching for the credentials request.
    */
-  client: ClientWorkloadDetails1AembitEdgeCredentialsApi;
+  client: ClientWorkloadDetailsCredentialsRequest;
   /** Target resource details for which the credential is being requested. */
-  server: ServerWorkloadDetails1;
+  server: ServerWorkloadDetailsCredentialsRequest;
   /** Type of credential being requested from your configured Credential Provider */
-  credentialType: CredentialProviderTypes2;
+  credentialType: CredentialProviderTypesCredentialsRequest;
   /**
    * Filter values to be used if your access policy is configured with multiple credential providers
    */
-  connectionMetadata?: ConnectionMetadata1;
+  connectionMetadata?: ConnectionMetadataCredentialsRequest;
   certSigningRequest?: string | null;
 };
 
 export const credentialsRequestSchema: Schema<CredentialsRequest> = s.object<CredentialsRequest>({
-  client: clientWorkloadDetails1AembitEdgeCredentialsApiSchema,
-  server: serverWorkloadDetails1Schema,
-  credentialType: credentialProviderTypes2Schema,
-  connectionMetadata: s.optional(s.lazy(() => connectionMetadata1Schema)),
+  client: clientWorkloadDetailsCredentialsRequestSchema,
+  server: serverWorkloadDetailsCredentialsRequestSchema,
+  credentialType: credentialProviderTypesCredentialsRequestSchema,
+  connectionMetadata: s.optional(s.lazy(() => connectionMetadataCredentialsRequestSchema)),
   certSigningRequest: s.optionalNullable(s.string()),
 });

@@ -18,16 +18,16 @@ import {
 
 /** Individual SSO Identity Provider */
 export type EntityAembitCloudSsoIdentityProviderApi =
+  | OidcIdentityProviderDto
   | SsoIdentityProviderDto
-  | SamlIdentityProviderDto
-  | OidcIdentityProviderDto;
+  | SamlIdentityProviderDto;
 
 export const entityAembitCloudSsoIdentityProviderApiInternalSchema: Schema<EntityAembitCloudSsoIdentityProviderApi> =
   s.of<EntityAembitCloudSsoIdentityProviderApi>(
     s.union([
+      s.lazy(() => oidcIdentityProviderDtoInternalSchema),
       s.lazy(() => ssoIdentityProviderDtoInternalSchema),
       s.lazy(() => samlIdentityProviderDtoInternalSchema),
-      s.lazy(() => oidcIdentityProviderDtoInternalSchema),
     ]),
   );
 
@@ -35,9 +35,9 @@ export const entityAembitCloudSsoIdentityProviderApiSchema: Schema<EntityAembitC
   s.lazySchema(() =>
     s.of<EntityAembitCloudSsoIdentityProviderApi>(
       s.union([
+        s.lazy(() => oidcIdentityProviderDtoSchema),
         s.lazy(() => ssoIdentityProviderDtoSchema),
         s.lazy(() => samlIdentityProviderDtoSchema),
-        s.lazy(() => oidcIdentityProviderDtoSchema),
       ]),
     ),
   );

@@ -1,16 +1,16 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
+import {
+  entityMetaDtoGetPolicyDtoVariantXsdrvtInternalSchema,
+  entityMetaDtoGetPolicyDtoVariantXsdrvtSchema,
+  type EntityMetaDtoGetPolicyDtoVariantXsdrvt,
+} from "./entity-meta-dto-get-policy-dto-variant-xsdrvt.js";
+import {
+  entityMetaDtoGetPolicyDtoInternalSchema,
+  entityMetaDtoGetPolicyDtoSchema,
+  type EntityMetaDtoGetPolicyDto,
+} from "./entity-meta-dto-get-policy-dto.js";
 import { entityMetaDtoInternalSchema, entityMetaDtoSchema, type EntityMetaDto } from "./entity-meta-dto.js";
-import {
-  entityMetaDto1InternalSchema,
-  entityMetaDto1Schema,
-  type EntityMetaDto1,
-} from "./entity-meta-dto1.js";
-import {
-  entityMetaDto2InternalSchema,
-  entityMetaDto2Schema,
-  type EntityMetaDto2,
-} from "./entity-meta-dto2.js";
 import { tagDtoInternalSchema, tagDtoSchema, type TagDto } from "./tag-dto.js";
 
 /** Individual Access Policy */
@@ -30,9 +30,9 @@ export type GetPolicyDto = {
   /** ID of the Resource Set in which this Access Entity exists */
   resourceSet: string;
   /** Client Workload associated with this Access Policy */
-  clientWorkload?: EntityMetaDto1;
+  clientWorkload?: EntityMetaDtoGetPolicyDto;
   /** Server Workload associated with this Access Policy */
-  serverWorkload?: EntityMetaDto2;
+  serverWorkload?: EntityMetaDtoGetPolicyDtoVariantXsdrvt;
   /** Trust Providers associated with this Access Policy */
   trustProviders?: EntityMetaDto[] | null;
   /** Credential Providers associated with this Access Policy */
@@ -54,8 +54,8 @@ const getPolicyDtoProperties: s.Shape<GetPolicyDto> = {
   createdBy: s.optionalNullable(s.string()),
   modifiedBy: s.optionalNullable(s.string()),
   resourceSet: s.string(),
-  clientWorkload: s.optional(s.lazy(() => entityMetaDto1InternalSchema)),
-  serverWorkload: s.optional(s.lazy(() => entityMetaDto2InternalSchema)),
+  clientWorkload: s.optional(s.lazy(() => entityMetaDtoGetPolicyDtoInternalSchema)),
+  serverWorkload: s.optional(s.lazy(() => entityMetaDtoGetPolicyDtoVariantXsdrvtInternalSchema)),
   trustProviders: s.optionalNullable(s.array(s.lazy(() => entityMetaDtoInternalSchema))),
   credentialProviders: s.optionalNullable(s.array(s.lazy(() => entityMetaDtoInternalSchema))),
   accessConditions: s.optionalNullable(s.array(s.lazy(() => entityMetaDtoInternalSchema))),
@@ -70,8 +70,8 @@ export const getPolicyDtoSchema: Schema<GetPolicyDto> = s.lazySchema(() =>
     ...getPolicyDtoProperties,
     name: s.string().check(s.minLength(1), s.maxLength(128)),
     tags: s.optionalNullable(s.array(s.lazy(() => tagDtoSchema))),
-    clientWorkload: s.optional(s.lazy(() => entityMetaDto1Schema)),
-    serverWorkload: s.optional(s.lazy(() => entityMetaDto2Schema)),
+    clientWorkload: s.optional(s.lazy(() => entityMetaDtoGetPolicyDtoSchema)),
+    serverWorkload: s.optional(s.lazy(() => entityMetaDtoGetPolicyDtoVariantXsdrvtSchema)),
     trustProviders: s.optionalNullable(s.array(s.lazy(() => entityMetaDtoSchema))),
     credentialProviders: s.optionalNullable(s.array(s.lazy(() => entityMetaDtoSchema))),
     accessConditions: s.optionalNullable(s.array(s.lazy(() => entityMetaDtoSchema))),

@@ -23,28 +23,28 @@ import {
 
 /** Individual Log Stream */
 export type ApiV1LogStreamsResponse =
-  | LogStreamAwss3DestinationDto
-  | LogStreamGcsBucketDestinationDto
   | LogStreamCrowdstrikeDestinationDto
-  | LogStreamSplunkDestinationDto;
+  | LogStreamSplunkDestinationDto
+  | LogStreamAwss3DestinationDto
+  | LogStreamGcsBucketDestinationDto;
 
 export const apiV1LogStreamsResponseInternalSchema: Schema<ApiV1LogStreamsResponse> =
   s.of<ApiV1LogStreamsResponse>(
     s.union([
-      s.lazy(() => logStreamAwss3DestinationDtoInternalSchema),
-      s.lazy(() => logStreamGcsBucketDestinationDtoInternalSchema),
       s.lazy(() => logStreamCrowdstrikeDestinationDtoInternalSchema),
       s.lazy(() => logStreamSplunkDestinationDtoInternalSchema),
+      s.lazy(() => logStreamAwss3DestinationDtoInternalSchema),
+      s.lazy(() => logStreamGcsBucketDestinationDtoInternalSchema),
     ]),
   );
 
 export const apiV1LogStreamsResponseSchema: Schema<ApiV1LogStreamsResponse> = s.lazySchema(() =>
   s.of<ApiV1LogStreamsResponse>(
     s.union([
-      s.lazy(() => logStreamAwss3DestinationDtoSchema),
-      s.lazy(() => logStreamGcsBucketDestinationDtoSchema),
       s.lazy(() => logStreamCrowdstrikeDestinationDtoSchema),
       s.lazy(() => logStreamSplunkDestinationDtoSchema),
+      s.lazy(() => logStreamAwss3DestinationDtoSchema),
+      s.lazy(() => logStreamGcsBucketDestinationDtoSchema),
     ]),
   ),
 );

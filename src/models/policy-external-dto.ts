@@ -6,21 +6,21 @@ import {
   type AccessConditionDto,
 } from "./access-condition-dto.js";
 import {
-  clientWorkloadExternalDto2InternalSchema,
-  clientWorkloadExternalDto2Schema,
-  type ClientWorkloadExternalDto2,
-} from "./client-workload-external-dto2.js";
+  clientWorkloadExternalDtoPolicyExternalDtoInternalSchema,
+  clientWorkloadExternalDtoPolicyExternalDtoSchema,
+  type ClientWorkloadExternalDtoPolicyExternalDto,
+} from "./client-workload-external-dto-policy-external-dto.js";
 import {
-  credentialProviderDto1InternalSchema,
-  credentialProviderDto1Schema,
-  type CredentialProviderDto1,
-} from "./credential-provider-dto1.js";
+  credentialProviderDtoPolicyExternalDtoInternalSchema,
+  credentialProviderDtoPolicyExternalDtoSchema,
+  type CredentialProviderDtoPolicyExternalDto,
+} from "./credential-provider-dto-policy-external-dto.js";
 import { policyNoteDtoInternalSchema, policyNoteDtoSchema, type PolicyNoteDto } from "./policy-note-dto.js";
 import {
-  serverWorkloadExternalDto1InternalSchema,
-  serverWorkloadExternalDto1Schema,
-  type ServerWorkloadExternalDto1,
-} from "./server-workload-external-dto1.js";
+  serverWorkloadExternalDtoPolicyExternalDtoInternalSchema,
+  serverWorkloadExternalDtoPolicyExternalDtoSchema,
+  type ServerWorkloadExternalDtoPolicyExternalDto,
+} from "./server-workload-external-dto-policy-external-dto.js";
 import { tagDtoInternalSchema, tagDtoSchema, type TagDto } from "./tag-dto.js";
 import {
   trustProviderDtoInternalSchema,
@@ -50,7 +50,7 @@ export type PolicyExternalDto = {
   /** ID of the Resource Set in which this Access Entity exists */
   resourceSet: string;
   /** Details of the Client Workload associated with this Access Policy */
-  clientWorkload?: ClientWorkloadExternalDto2;
+  clientWorkload?: ClientWorkloadExternalDtoPolicyExternalDto;
   /** Details of the Trust Providers associated with this Access Policy */
   trustProviders?: TrustProviderDto[] | null;
   /** Details of the Access Conditions associated with this Access Policy */
@@ -58,9 +58,9 @@ export type PolicyExternalDto = {
   /** Details of the Content Security associated with this Access Policy */
   contentSecurity?: ContentSecurity[] | null;
   /** Credential Provider associated with this Access Policy */
-  credentialProvider?: CredentialProviderDto1;
+  credentialProvider?: CredentialProviderDtoPolicyExternalDto;
   /** Details of the Server Workload associated with this Access Policy */
-  serverWorkload?: ServerWorkloadExternalDto1;
+  serverWorkload?: ServerWorkloadExternalDtoPolicyExternalDto;
   /** Policy Notes for this Access Policy */
   policyNotes?: PolicyNoteDto[] | null;
 };
@@ -76,12 +76,12 @@ const policyExternalDtoProperties: s.Shape<PolicyExternalDto> = {
   createdBy: s.optionalNullable(s.string()),
   modifiedBy: s.optionalNullable(s.string()),
   resourceSet: s.string(),
-  clientWorkload: s.optional(s.lazy(() => clientWorkloadExternalDto2InternalSchema)),
+  clientWorkload: s.optional(s.lazy(() => clientWorkloadExternalDtoPolicyExternalDtoInternalSchema)),
   trustProviders: s.optionalNullable(s.array(s.lazy(() => trustProviderDtoInternalSchema))),
   accessConditions: s.optionalNullable(s.array(s.lazy(() => accessConditionDtoInternalSchema))),
   contentSecurity: s.optionalNullable(s.array(s.lazy(() => contentSecurityInternalSchema))),
-  credentialProvider: s.optional(s.lazy(() => credentialProviderDto1InternalSchema)),
-  serverWorkload: s.optional(s.lazy(() => serverWorkloadExternalDto1InternalSchema)),
+  credentialProvider: s.optional(s.lazy(() => credentialProviderDtoPolicyExternalDtoInternalSchema)),
+  serverWorkload: s.optional(s.lazy(() => serverWorkloadExternalDtoPolicyExternalDtoInternalSchema)),
   policyNotes: s.optionalNullable(s.array(s.lazy(() => policyNoteDtoInternalSchema))),
 };
 
@@ -93,12 +93,12 @@ export const policyExternalDtoSchema: Schema<PolicyExternalDto> = s.lazySchema((
     ...policyExternalDtoProperties,
     name: s.string().check(s.minLength(1), s.maxLength(128)),
     tags: s.optionalNullable(s.array(s.lazy(() => tagDtoSchema))),
-    clientWorkload: s.optional(s.lazy(() => clientWorkloadExternalDto2Schema)),
+    clientWorkload: s.optional(s.lazy(() => clientWorkloadExternalDtoPolicyExternalDtoSchema)),
     trustProviders: s.optionalNullable(s.array(s.lazy(() => trustProviderDtoSchema))),
     accessConditions: s.optionalNullable(s.array(s.lazy(() => accessConditionDtoSchema))),
     contentSecurity: s.optionalNullable(s.array(s.lazy(() => contentSecuritySchema))),
-    credentialProvider: s.optional(s.lazy(() => credentialProviderDto1Schema)),
-    serverWorkload: s.optional(s.lazy(() => serverWorkloadExternalDto1Schema)),
+    credentialProvider: s.optional(s.lazy(() => credentialProviderDtoPolicyExternalDtoSchema)),
+    serverWorkload: s.optional(s.lazy(() => serverWorkloadExternalDtoPolicyExternalDtoSchema)),
     policyNotes: s.optionalNullable(s.array(s.lazy(() => policyNoteDtoSchema))),
   }),
 );

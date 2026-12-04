@@ -11,10 +11,10 @@ import {
   type AgentControllerTlsCertificateDto,
 } from "./agent-controller-tls-certificate-dto.js";
 import {
-  trustProviderDto2InternalSchema,
-  trustProviderDto2Schema,
-  type TrustProviderDto2,
-} from "./trust-provider-dto2.js";
+  trustProviderDtoAgentControllerDtoInternalSchema,
+  trustProviderDtoAgentControllerDtoSchema,
+  type TrustProviderDtoAgentControllerDto,
+} from "./trust-provider-dto-agent-controller-dto.js";
 
 /** DTO of an individual Agent Controller for Agent Proxy management */
 export type AgentControllerDto = {
@@ -39,7 +39,7 @@ export type AgentControllerDto = {
   /** Trust Provider ID of the Agent Controller used for attested authentication */
   trustProviderId?: string | null;
   /** Trust Provider of the Agent Controller used for attested authentication */
-  trustProvider?: TrustProviderDto2;
+  trustProvider?: TrustProviderDtoAgentControllerDto;
   /** Agent Controller modification Timestamp */
   modifiedAt?: string;
   /** Recently reported Agent Controller Health Status */
@@ -63,7 +63,7 @@ const agentControllerDtoProperties: s.Shape<AgentControllerDto> = {
   tags: s.optionalNullable(s.array(s.lazy(() => agentControllerTagDtoInternalSchema))),
   tlsCertificates: s.optionalNullable(s.array(s.lazy(() => agentControllerTlsCertificateDtoInternalSchema))),
   trustProviderId: s.optionalNullable(s.string()),
-  trustProvider: s.optional(s.lazy(() => trustProviderDto2InternalSchema)),
+  trustProvider: s.optional(s.lazy(() => trustProviderDtoAgentControllerDtoInternalSchema)),
   modifiedAt: s.optional(s.dateOnly()),
   isHealthy: s.optional(s.boolean()),
   lastReportedUptime: s.optional(s.int()),
@@ -81,7 +81,7 @@ export const agentControllerDtoSchema: Schema<AgentControllerDto> = s.lazySchema
     name: s.string().check(s.minLength(1), s.maxLength(128)),
     tags: s.optionalNullable(s.array(s.lazy(() => agentControllerTagDtoSchema))),
     tlsCertificates: s.optionalNullable(s.array(s.lazy(() => agentControllerTlsCertificateDtoSchema))),
-    trustProvider: s.optional(s.lazy(() => trustProviderDto2Schema)),
+    trustProvider: s.optional(s.lazy(() => trustProviderDtoAgentControllerDtoSchema)),
     allowedTlsHostname: s.optionalNullable(s.string().check(s.maxLength(256))),
   }),
 );

@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import {
-  integrationDto2InternalSchema,
-  integrationDto2Schema,
-  type IntegrationDto2,
-} from "./integration-dto2.js";
+  integrationDtoAccessConditionDtoInternalSchema,
+  integrationDtoAccessConditionDtoSchema,
+  type IntegrationDtoAccessConditionDto,
+} from "./integration-dto-access-condition-dto.js";
 import { jsonNodeSchema, type JsonNode } from "./json-node.js";
 import { tagDtoInternalSchema, tagDtoSchema, type TagDto } from "./tag-dto.js";
 
@@ -27,7 +27,7 @@ export type AccessConditionDto = {
   /** ID of the Integration Entity used by this Access Condition */
   integrationId?: string;
   /** Integration Entity used by this Access Condition */
-  integration?: IntegrationDto2;
+  integration?: IntegrationDtoAccessConditionDto;
   /** Rules which are enforced by the Access Condition */
   conditions: Record<string, JsonNode>;
   /** Access Policies associated with this Access Condition */
@@ -47,7 +47,7 @@ const accessConditionDtoProperties: s.Shape<AccessConditionDto> = {
   modifiedBy: s.optionalNullable(s.string()),
   resourceSet: s.string(),
   integrationId: s.optional(s.string()),
-  integration: s.optional(s.lazy(() => integrationDto2InternalSchema)),
+  integration: s.optional(s.lazy(() => integrationDtoAccessConditionDtoInternalSchema)),
   conditions: s.record(
     s.string(),
     s.lazy(() => jsonNodeSchema),
@@ -68,6 +68,6 @@ export const accessConditionDtoSchema: Schema<AccessConditionDto> = s.lazySchema
     ...accessConditionDtoProperties,
     name: s.string().check(s.minLength(1), s.maxLength(128)),
     tags: s.optionalNullable(s.array(s.lazy(() => tagDtoSchema))),
-    integration: s.optional(s.lazy(() => integrationDto2Schema)),
+    integration: s.optional(s.lazy(() => integrationDtoAccessConditionDtoSchema)),
   }),
 );

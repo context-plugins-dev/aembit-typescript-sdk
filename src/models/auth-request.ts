@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import { clientWorkloadDetails1Schema, type ClientWorkloadDetails1 } from "./client-workload-details1.js";
+import {
+  clientWorkloadDetailsAuthRequestSchema,
+  type ClientWorkloadDetailsAuthRequest,
+} from "./client-workload-details-auth-request.js";
 
 /**
  * Identity and attestation information for Client Workload authentication. This request initiates a
@@ -15,12 +18,12 @@ export type AuthRequest = {
    */
   clientId: string;
   /** Client Workload identifiers for authentication */
-  client: ClientWorkloadDetails1;
+  client: ClientWorkloadDetailsAuthRequest;
 };
 
 const authRequestProperties: s.Shape<AuthRequest> = {
   clientId: s.string(),
-  client: clientWorkloadDetails1Schema,
+  client: clientWorkloadDetailsAuthRequestSchema,
 };
 
 export const authRequestInternalSchema: Schema<AuthRequest> = s.object<AuthRequest>(authRequestProperties);

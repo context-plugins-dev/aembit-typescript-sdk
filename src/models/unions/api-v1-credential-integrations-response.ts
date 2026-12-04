@@ -23,18 +23,18 @@ import {
 
 /** Individual Credential Provider Integration */
 export type ApiV1CredentialIntegrationsResponse =
-  | CredentialProviderIntegrationDto
+  | AzureEntraFederationCredentialProviderIntegrationDto
   | GitLabCredentialProviderIntegrationDto
   | AwsIamRoleCpiDto
-  | AzureEntraFederationCredentialProviderIntegrationDto;
+  | CredentialProviderIntegrationDto;
 
 export const apiV1CredentialIntegrationsResponseInternalSchema: Schema<ApiV1CredentialIntegrationsResponse> =
   s.of<ApiV1CredentialIntegrationsResponse>(
     s.union([
-      s.lazy(() => credentialProviderIntegrationDtoInternalSchema),
+      s.lazy(() => azureEntraFederationCredentialProviderIntegrationDtoInternalSchema),
       s.lazy(() => gitLabCredentialProviderIntegrationDtoInternalSchema),
       s.lazy(() => awsIamRoleCpiDtoInternalSchema),
-      s.lazy(() => azureEntraFederationCredentialProviderIntegrationDtoInternalSchema),
+      s.lazy(() => credentialProviderIntegrationDtoInternalSchema),
     ]),
   );
 
@@ -42,10 +42,10 @@ export const apiV1CredentialIntegrationsResponseSchema: Schema<ApiV1CredentialIn
   s.lazySchema(() =>
     s.of<ApiV1CredentialIntegrationsResponse>(
       s.union([
-        s.lazy(() => credentialProviderIntegrationDtoSchema),
+        s.lazy(() => azureEntraFederationCredentialProviderIntegrationDtoSchema),
         s.lazy(() => gitLabCredentialProviderIntegrationDtoSchema),
         s.lazy(() => awsIamRoleCpiDtoSchema),
-        s.lazy(() => azureEntraFederationCredentialProviderIntegrationDtoSchema),
+        s.lazy(() => credentialProviderIntegrationDtoSchema),
       ]),
     ),
   );

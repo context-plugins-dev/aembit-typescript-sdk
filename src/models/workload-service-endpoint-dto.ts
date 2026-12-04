@@ -5,10 +5,10 @@ import {
   type StringStringKeyValuePair,
 } from "./string-string-key-value-pair.js";
 import {
-  workloadServiceAuthenticationDto2InternalSchema,
-  workloadServiceAuthenticationDto2Schema,
-  type WorkloadServiceAuthenticationDto2,
-} from "./workload-service-authentication-dto2.js";
+  workloadServiceAuthenticationDtoWorkloadServiceEndpointDtoInternalSchema,
+  workloadServiceAuthenticationDtoWorkloadServiceEndpointDtoSchema,
+  type WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto,
+} from "./workload-service-authentication-dto-workload-service-endpoint-dto.js";
 
 /** Service Endpoint for a Server Workload */
 export type WorkloadServiceEndpointDto = {
@@ -31,7 +31,7 @@ export type WorkloadServiceEndpointDto = {
   /** The TLS encryption configuration which will be used by the Agent/Proxy */
   tls: boolean;
   /** Authentication configuration */
-  workloadServiceAuthentication?: WorkloadServiceAuthenticationDto2;
+  workloadServiceAuthentication?: WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto;
   /** TLS Verification configuration for the Agent/Proxy to Server Workload connection */
   tlsVerification: string;
   /** URL Path configuration for the Client Workload to Server Workload request */
@@ -50,7 +50,9 @@ const workloadServiceEndpointDtoProperties: s.Shape<WorkloadServiceEndpointDto> 
   requestedTls: s.boolean(),
   port: s.int(),
   tls: s.boolean(),
-  workloadServiceAuthentication: s.optional(s.lazy(() => workloadServiceAuthenticationDto2InternalSchema)),
+  workloadServiceAuthentication: s.optional(
+    s.lazy(() => workloadServiceAuthenticationDtoWorkloadServiceEndpointDtoInternalSchema),
+  ),
   tlsVerification: s.string(),
   urlPath: s.optionalNullable(s.string()),
   httpHeaders: s.optionalNullable(s.array(s.lazy(() => stringStringKeyValuePairSchema))),
@@ -67,7 +69,9 @@ export const workloadServiceEndpointDtoSchema: Schema<WorkloadServiceEndpointDto
     transportProtocol: s.string().check(s.minLength(0), s.maxLength(3)),
     requestedPort: s.int().check(s.gte(1), s.lte(65535)),
     port: s.int().check(s.gte(1), s.lte(65535)),
-    workloadServiceAuthentication: s.optional(s.lazy(() => workloadServiceAuthenticationDto2Schema)),
+    workloadServiceAuthentication: s.optional(
+      s.lazy(() => workloadServiceAuthenticationDtoWorkloadServiceEndpointDtoSchema),
+    ),
     tlsVerification: s.string().check(s.minLength(1)),
   }),
 );

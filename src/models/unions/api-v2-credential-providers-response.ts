@@ -77,40 +77,40 @@ import {
 } from "./credential-provider-v2-dto.js";
 
 export type ApiV2CredentialProvidersResponse =
-  | CredentialProviderV2Dto
-  | CpTypeAembitAccessTokenV2Dto
-  | CpTypeApiKeyUiv2Dto
-  | CpAwsStsV2Dto
+  | CpTypeVaultClientTokenV2Dto
   | CpTypeAzureEntraFederationV2Dto
-  | CpTypeAzureKeyVaultValueDto
+  | CpTypeJwtTokenV2Dto
   | CpTypeClaudeWifV2Dto
-  | CpTypeGoogleWorkflowIdFederationV2Dto
-  | CpGitLabManagedAccountDto
   | CpTypeOAuth2AuthorizationCodeUiv2Dto
+  | CpTypeAembitAccessTokenV2Dto
+  | CpGitLabManagedAccountDto
+  | CpTypeGoogleWorkflowIdFederationV2Dto
   | CpTypeOAuth2ClientCredentialsUiv2Dto
   | CpTypeOpenAiWifV2Dto
-  | CpTypeJwtTokenV2Dto
   | CpTypeUsernamePasswordUiv2Dto
-  | CpTypeVaultClientTokenV2Dto;
+  | CpTypeApiKeyUiv2Dto
+  | CpAwsStsV2Dto
+  | CpTypeAzureKeyVaultValueDto
+  | CredentialProviderV2Dto;
 
 export const apiV2CredentialProvidersResponseInternalSchema: Schema<ApiV2CredentialProvidersResponse> =
   s.of<ApiV2CredentialProvidersResponse>(
     s.union([
-      s.lazy(() => credentialProviderV2DtoInternalSchema),
-      s.lazy(() => cpTypeAembitAccessTokenV2DtoInternalSchema),
-      s.lazy(() => cpTypeApiKeyUiv2DtoInternalSchema),
-      s.lazy(() => cpAwsStsV2DtoInternalSchema),
+      s.lazy(() => cpTypeVaultClientTokenV2DtoInternalSchema),
       s.lazy(() => cpTypeAzureEntraFederationV2DtoInternalSchema),
-      s.lazy(() => cpTypeAzureKeyVaultValueDtoInternalSchema),
+      s.lazy(() => cpTypeJwtTokenV2DtoInternalSchema),
       s.lazy(() => cpTypeClaudeWifV2DtoInternalSchema),
-      s.lazy(() => cpTypeGoogleWorkflowIdFederationV2DtoInternalSchema),
-      s.lazy(() => cpGitLabManagedAccountDtoInternalSchema),
       s.lazy(() => cpTypeOAuth2AuthorizationCodeUiv2DtoInternalSchema),
+      s.lazy(() => cpTypeAembitAccessTokenV2DtoInternalSchema),
+      s.lazy(() => cpGitLabManagedAccountDtoInternalSchema),
+      s.lazy(() => cpTypeGoogleWorkflowIdFederationV2DtoInternalSchema),
       s.lazy(() => cpTypeOAuth2ClientCredentialsUiv2DtoInternalSchema),
       s.lazy(() => cpTypeOpenAiWifV2DtoInternalSchema),
-      s.lazy(() => cpTypeJwtTokenV2DtoInternalSchema),
       s.lazy(() => cpTypeUsernamePasswordUiv2DtoInternalSchema),
-      s.lazy(() => cpTypeVaultClientTokenV2DtoInternalSchema),
+      s.lazy(() => cpTypeApiKeyUiv2DtoInternalSchema),
+      s.lazy(() => cpAwsStsV2DtoInternalSchema),
+      s.lazy(() => cpTypeAzureKeyVaultValueDtoInternalSchema),
+      s.lazy(() => credentialProviderV2DtoInternalSchema),
     ]),
   );
 
@@ -118,21 +118,21 @@ export const apiV2CredentialProvidersResponseSchema: Schema<ApiV2CredentialProvi
   () =>
     s.of<ApiV2CredentialProvidersResponse>(
       s.union([
-        s.lazy(() => credentialProviderV2DtoSchema),
-        s.lazy(() => cpTypeAembitAccessTokenV2DtoSchema),
-        s.lazy(() => cpTypeApiKeyUiv2DtoSchema),
-        s.lazy(() => cpAwsStsV2DtoSchema),
+        s.lazy(() => cpTypeVaultClientTokenV2DtoSchema),
         s.lazy(() => cpTypeAzureEntraFederationV2DtoSchema),
-        s.lazy(() => cpTypeAzureKeyVaultValueDtoSchema),
+        s.lazy(() => cpTypeJwtTokenV2DtoSchema),
         s.lazy(() => cpTypeClaudeWifV2DtoSchema),
-        s.lazy(() => cpTypeGoogleWorkflowIdFederationV2DtoSchema),
-        s.lazy(() => cpGitLabManagedAccountDtoSchema),
         s.lazy(() => cpTypeOAuth2AuthorizationCodeUiv2DtoSchema),
+        s.lazy(() => cpTypeAembitAccessTokenV2DtoSchema),
+        s.lazy(() => cpGitLabManagedAccountDtoSchema),
+        s.lazy(() => cpTypeGoogleWorkflowIdFederationV2DtoSchema),
         s.lazy(() => cpTypeOAuth2ClientCredentialsUiv2DtoSchema),
         s.lazy(() => cpTypeOpenAiWifV2DtoSchema),
-        s.lazy(() => cpTypeJwtTokenV2DtoSchema),
         s.lazy(() => cpTypeUsernamePasswordUiv2DtoSchema),
-        s.lazy(() => cpTypeVaultClientTokenV2DtoSchema),
+        s.lazy(() => cpTypeApiKeyUiv2DtoSchema),
+        s.lazy(() => cpAwsStsV2DtoSchema),
+        s.lazy(() => cpTypeAzureKeyVaultValueDtoSchema),
+        s.lazy(() => credentialProviderV2DtoSchema),
       ]),
     ),
 );

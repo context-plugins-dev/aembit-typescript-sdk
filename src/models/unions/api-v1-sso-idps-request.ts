@@ -17,22 +17,22 @@ import {
 } from "./sso-identity-provider-dto.js";
 
 /** Individual SSO Identity Provider */
-export type ApiV1SsoIdpsRequest = SsoIdentityProviderDto | SamlIdentityProviderDto | OidcIdentityProviderDto;
+export type ApiV1SsoIdpsRequest = OidcIdentityProviderDto | SsoIdentityProviderDto | SamlIdentityProviderDto;
 
 export const apiV1SsoIdpsRequestInternalSchema: Schema<ApiV1SsoIdpsRequest> = s.of<ApiV1SsoIdpsRequest>(
   s.union([
+    s.lazy(() => oidcIdentityProviderDtoInternalSchema),
     s.lazy(() => ssoIdentityProviderDtoInternalSchema),
     s.lazy(() => samlIdentityProviderDtoInternalSchema),
-    s.lazy(() => oidcIdentityProviderDtoInternalSchema),
   ]),
 );
 
 export const apiV1SsoIdpsRequestSchema: Schema<ApiV1SsoIdpsRequest> = s.lazySchema(() =>
   s.of<ApiV1SsoIdpsRequest>(
     s.union([
+      s.lazy(() => oidcIdentityProviderDtoSchema),
       s.lazy(() => ssoIdentityProviderDtoSchema),
       s.lazy(() => samlIdentityProviderDtoSchema),
-      s.lazy(() => oidcIdentityProviderDtoSchema),
     ]),
   ),
 );

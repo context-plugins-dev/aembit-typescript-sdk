@@ -1,16 +1,16 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import {
-  policyCredentialProviderMappingTypes2Schema,
-  type PolicyCredentialProviderMappingTypes2,
-} from "./policy-credential-provider-mapping-types2.js";
+  policyCredentialProviderMappingTypesPolicyCredentialMappingDtoSchema,
+  type PolicyCredentialProviderMappingTypesPolicyCredentialMappingDto,
+} from "./policy-credential-provider-mapping-types-policy-credential-mapping-dto.js";
 
 /** Access Policy Credential Mappings */
 export type PolicyCredentialMappingDto = {
   /** CredentialProviderId */
   credentialProviderId: string;
   /** Mapping Type */
-  mappingType: PolicyCredentialProviderMappingTypes2;
+  mappingType: PolicyCredentialProviderMappingTypesPolicyCredentialMappingDto;
   /** AWS Access Key Id */
   accessKeyId?: string | null;
   /** Snowflake Username */
@@ -27,7 +27,7 @@ export type PolicyCredentialMappingDto = {
 
 const policyCredentialMappingDtoProperties: s.Shape<PolicyCredentialMappingDto> = {
   credentialProviderId: s.string(),
-  mappingType: policyCredentialProviderMappingTypes2Schema,
+  mappingType: policyCredentialProviderMappingTypesPolicyCredentialMappingDtoSchema,
   accessKeyId: s.optionalNullable(s.string()),
   accountName: s.optionalNullable(s.string()),
   headerName: s.optionalNullable(s.string()),

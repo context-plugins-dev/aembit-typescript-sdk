@@ -3,15 +3,15 @@ import type { Schema } from "../core/validation/schema.js";
 import { policyNoteDtoInternalSchema, policyNoteDtoSchema, type PolicyNoteDto } from "./policy-note-dto.js";
 import { tagDtoInternalSchema, tagDtoSchema, type TagDto } from "./tag-dto.js";
 import {
-  workloadExternalDto1InternalSchema,
-  workloadExternalDto1Schema,
-  type WorkloadExternalDto1,
-} from "./workload-external-dto1.js";
+  workloadExternalDtoPolicyDtoVariantEvtsdyInternalSchema,
+  workloadExternalDtoPolicyDtoVariantEvtsdySchema,
+  type WorkloadExternalDtoPolicyDtoVariantEvtsdy,
+} from "./workload-external-dto-policy-dto-variant-evtsdy.js";
 import {
-  workloadExternalDto3InternalSchema,
-  workloadExternalDto3Schema,
-  type WorkloadExternalDto3,
-} from "./workload-external-dto3.js";
+  workloadExternalDtoPolicyDtoInternalSchema,
+  workloadExternalDtoPolicyDtoSchema,
+  type WorkloadExternalDtoPolicyDto,
+} from "./workload-external-dto-policy-dto.js";
 
 /** Individual Access Policy */
 export type PolicyDto = {
@@ -42,9 +42,9 @@ export type PolicyDto = {
   /** Server Workload associated with this Access Policy */
   serverWorkload: string;
   /** Details of the Client Workload associated with this Access Policy */
-  clientWorkloadDetails?: WorkloadExternalDto3;
+  clientWorkloadDetails?: WorkloadExternalDtoPolicyDtoVariantEvtsdy;
   /** Details of the Server Workload associated with this Access Policy */
-  serverWorkloadDetails?: WorkloadExternalDto1;
+  serverWorkloadDetails?: WorkloadExternalDtoPolicyDto;
   /** Policy Notes for this Access Policy */
   policyNotes?: PolicyNoteDto[] | null;
 };
@@ -66,8 +66,8 @@ const policyDtoProperties: s.Shape<PolicyDto> = {
   contentSecurity: s.optionalNullable(s.array(s.string())),
   clientWorkload: s.string(),
   serverWorkload: s.string(),
-  clientWorkloadDetails: s.optional(s.lazy(() => workloadExternalDto3InternalSchema)),
-  serverWorkloadDetails: s.optional(s.lazy(() => workloadExternalDto1InternalSchema)),
+  clientWorkloadDetails: s.optional(s.lazy(() => workloadExternalDtoPolicyDtoVariantEvtsdyInternalSchema)),
+  serverWorkloadDetails: s.optional(s.lazy(() => workloadExternalDtoPolicyDtoInternalSchema)),
   policyNotes: s.optionalNullable(s.array(s.lazy(() => policyNoteDtoInternalSchema))),
 };
 
@@ -78,8 +78,8 @@ export const policyDtoSchema: Schema<PolicyDto> = s.lazySchema(() =>
     ...policyDtoProperties,
     name: s.string().check(s.minLength(1), s.maxLength(128)),
     tags: s.optionalNullable(s.array(s.lazy(() => tagDtoSchema))),
-    clientWorkloadDetails: s.optional(s.lazy(() => workloadExternalDto3Schema)),
-    serverWorkloadDetails: s.optional(s.lazy(() => workloadExternalDto1Schema)),
+    clientWorkloadDetails: s.optional(s.lazy(() => workloadExternalDtoPolicyDtoVariantEvtsdySchema)),
+    serverWorkloadDetails: s.optional(s.lazy(() => workloadExternalDtoPolicyDtoSchema)),
     policyNotes: s.optionalNullable(s.array(s.lazy(() => policyNoteDtoSchema))),
   }),
 );

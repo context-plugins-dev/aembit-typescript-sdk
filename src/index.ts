@@ -137,13 +137,22 @@ export {
   type ApiV2IntegrationsResponse,
 } from "./models/unions/api-v2-integrations-response.js";
 export { auditActorDtoSchema, type AuditActorDto } from "./models/audit-actor-dto.js";
-export { auditActorDto2Schema, type AuditActorDto2 } from "./models/audit-actor-dto2.js";
+export {
+  auditActorDtoAuditLogDtoSchema,
+  type AuditActorDtoAuditLogDto,
+} from "./models/audit-actor-dto-audit-log-dto.js";
 export { auditClientDtoSchema, type AuditClientDto } from "./models/audit-client-dto.js";
-export { auditClientDto1Schema, type AuditClientDto1 } from "./models/audit-client-dto1.js";
+export {
+  auditClientDtoAuditLogDtoSchema,
+  type AuditClientDtoAuditLogDto,
+} from "./models/audit-client-dto-audit-log-dto.js";
 export { auditLogDtoSchema, type AuditLogDto } from "./models/audit-log-dto.js";
 export { auditLogListDtoSchema, type AuditLogListDto } from "./models/audit-log-list-dto.js";
 export { auditOutcomeDtoSchema, type AuditOutcomeDto } from "./models/audit-outcome-dto.js";
-export { auditOutcomeDto2Schema, type AuditOutcomeDto2 } from "./models/audit-outcome-dto2.js";
+export {
+  auditOutcomeDtoAuditLogDtoSchema,
+  type AuditOutcomeDtoAuditLogDto,
+} from "./models/audit-outcome-dto-audit-log-dto.js";
 export { authRequestSchema, type AuthRequest } from "./models/auth-request.js";
 export {
   authorizationEventAtttestationResultDtoSchema,
@@ -154,34 +163,34 @@ export {
   type AuthorizationEventCpResultDto,
 } from "./models/authorization-event-cp-result-dto.js";
 export {
-  authorizationEventCpResultDto2Schema,
-  type AuthorizationEventCpResultDto2,
-} from "./models/authorization-event-cp-result-dto2.js";
+  authorizationEventCpResultDtoAuthorizationEventDtoSchema,
+  type AuthorizationEventCpResultDtoAuthorizationEventDto,
+} from "./models/authorization-event-cp-result-dto-authorization-event-dto.js";
 export { authorizationEventDtoSchema, type AuthorizationEventDto } from "./models/authorization-event-dto.js";
 export {
   authorizationEventDataMetaDtoSchema,
   type AuthorizationEventDataMetaDto,
 } from "./models/authorization-event-data-meta-dto.js";
 export {
-  authorizationEventDataMetaDto2Schema,
-  type AuthorizationEventDataMetaDto2,
-} from "./models/authorization-event-data-meta-dto2.js";
+  authorizationEventDataMetaDtoAuthorizationEventDtoSchema,
+  type AuthorizationEventDataMetaDtoAuthorizationEventDto,
+} from "./models/authorization-event-data-meta-dto-authorization-event-dto.js";
 export {
   authorizationEventEntityResultDtoSchema,
   type AuthorizationEventEntityResultDto,
 } from "./models/authorization-event-entity-result-dto.js";
 export {
-  authorizationEventEntityResultDto2Schema,
-  type AuthorizationEventEntityResultDto2,
-} from "./models/authorization-event-entity-result-dto2.js";
+  authorizationEventEntityResultDtoAuthorizationEventDtoSchema,
+  type AuthorizationEventEntityResultDtoAuthorizationEventDto,
+} from "./models/authorization-event-entity-result-dto-authorization-event-dto.js";
 export {
-  authorizationEventEntityResultDto4Schema,
-  type AuthorizationEventEntityResultDto4,
-} from "./models/authorization-event-entity-result-dto4.js";
+  authorizationEventEntityResultDtoAuthorizationEventDtoVariantMuztegSchema,
+  type AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuzteg,
+} from "./models/authorization-event-entity-result-dto-authorization-event-dto-variant-muzteg.js";
 export {
-  authorizationEventEntityResultDto7Schema,
-  type AuthorizationEventEntityResultDto7,
-} from "./models/authorization-event-entity-result-dto7.js";
+  authorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjvSchema,
+  type AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjv,
+} from "./models/authorization-event-entity-result-dto-authorization-event-dto-variant-pswnjv.js";
 export {
   authorizationEventEnvironmentDataDtoSchema,
   type AuthorizationEventEnvironmentDataDto,
@@ -195,9 +204,9 @@ export {
   type AuthorizationEventOutcomeDto,
 } from "./models/authorization-event-outcome-dto.js";
 export {
-  authorizationEventOutcomeDto2Schema,
-  type AuthorizationEventOutcomeDto2,
-} from "./models/authorization-event-outcome-dto2.js";
+  authorizationEventOutcomeDtoAuthorizationEventDtoSchema,
+  type AuthorizationEventOutcomeDtoAuthorizationEventDto,
+} from "./models/authorization-event-outcome-dto-authorization-event-dto.js";
 export { awsDtoSchema, type AwsDto } from "./models/aws-dto.js";
 export { awsEcsDtoSchema, type AwsEcsDto } from "./models/aws-ecs-dto.js";
 export { awsIamRoleCpiDtoSchema, type AwsIamRoleCpiDto } from "./models/aws-iam-role-cpi-dto.js";
@@ -263,24 +272,27 @@ export {
   type ClientIdentifierExternalDto,
 } from "./models/client-identifier-external-dto.js";
 export { clientRequestDtoSchema, type ClientRequestDto } from "./models/client-request-dto.js";
-export { clientRequestDto2Schema, type ClientRequestDto2 } from "./models/client-request-dto2.js";
+export {
+  clientRequestDtoAuthorizationEventDtoSchema,
+  type ClientRequestDtoAuthorizationEventDto,
+} from "./models/client-request-dto-authorization-event-dto.js";
 export { clientWorkloadDetailsSchema, type ClientWorkloadDetails } from "./models/client-workload-details.js";
 export {
-  clientWorkloadDetails1Schema,
-  type ClientWorkloadDetails1,
-} from "./models/client-workload-details1.js";
+  clientWorkloadDetailsAuthRequestSchema,
+  type ClientWorkloadDetailsAuthRequest,
+} from "./models/client-workload-details-auth-request.js";
 export {
-  clientWorkloadDetails1AembitEdgeCredentialsApiSchema,
-  type ClientWorkloadDetails1AembitEdgeCredentialsApi,
-} from "./models/client-workload-details1-aembit-edge-credentials-api.js";
+  clientWorkloadDetailsCredentialsRequestSchema,
+  type ClientWorkloadDetailsCredentialsRequest,
+} from "./models/client-workload-details-credentials-request.js";
 export {
   clientWorkloadExternalDtoSchema,
   type ClientWorkloadExternalDto,
 } from "./models/client-workload-external-dto.js";
 export {
-  clientWorkloadExternalDto2Schema,
-  type ClientWorkloadExternalDto2,
-} from "./models/client-workload-external-dto2.js";
+  clientWorkloadExternalDtoPolicyExternalDtoSchema,
+  type ClientWorkloadExternalDtoPolicyExternalDto,
+} from "./models/client-workload-external-dto-policy-external-dto.js";
 export {
   clientWorkloadIdentityDtoSchema,
   type ClientWorkloadIdentityDto,
@@ -294,7 +306,10 @@ export {
   type ClientWorkloadPatchDto,
 } from "./models/client-workload-patch-dto.js";
 export { connectionMetadataSchema, type ConnectionMetadata } from "./models/connection-metadata.js";
-export { connectionMetadata1Schema, type ConnectionMetadata1 } from "./models/connection-metadata1.js";
+export {
+  connectionMetadataCredentialsRequestSchema,
+  type ConnectionMetadataCredentialsRequest,
+} from "./models/connection-metadata-credentials-request.js";
 export { contentSecuritySchema, type ContentSecurity } from "./models/unions/content-security.js";
 export { contentSecurityDtoSchema, type ContentSecurityDto } from "./models/unions/content-security-dto.js";
 export {
@@ -309,9 +324,9 @@ export { createPolicyDtoSchema, type CreatePolicyDto } from "./models/create-pol
 export { credentialProviderSchema, type CredentialProvider } from "./models/unions/credential-provider.js";
 export { credentialProviderDtoSchema, type CredentialProviderDto } from "./models/credential-provider-dto.js";
 export {
-  credentialProviderDto1Schema,
-  type CredentialProviderDto1,
-} from "./models/credential-provider-dto1.js";
+  credentialProviderDtoPolicyExternalDtoSchema,
+  type CredentialProviderDtoPolicyExternalDto,
+} from "./models/credential-provider-dto-policy-external-dto.js";
 export {
   credentialProviderIntegrationDtoSchema,
   type CredentialProviderIntegrationDto,
@@ -333,13 +348,13 @@ export {
   credentialProviderTypesSchema,
 } from "./models/credential-provider-types.js";
 export {
-  CredentialProviderTypes2,
-  credentialProviderTypes2Schema,
-} from "./models/credential-provider-types2.js";
+  CredentialProviderTypesCredentialsRequest,
+  credentialProviderTypesCredentialsRequestSchema,
+} from "./models/credential-provider-types-credentials-request.js";
 export {
-  CredentialProviderTypes3,
-  credentialProviderTypes3Schema,
-} from "./models/credential-provider-types3.js";
+  CredentialProviderTypesCredentialsResponse,
+  credentialProviderTypesCredentialsResponseSchema,
+} from "./models/credential-provider-types-credentials-response.js";
 export {
   credentialProviderUidtoSchema,
   type CredentialProviderUidto,
@@ -358,7 +373,10 @@ export {
 } from "./models/credential-provider-v2-dto-credential-provider-list-dto.js";
 export { credentialsRequestSchema, type CredentialsRequest } from "./models/credentials-request.js";
 export { credentialsResponseSchema, type CredentialsResponse } from "./models/credentials-response.js";
-export { credentialsResponse2Schema, type CredentialsResponse2 } from "./models/credentials-response2.js";
+export {
+  credentialsResponseEdgeApiGetCredentialsSchema,
+  type CredentialsResponseEdgeApiGetCredentials,
+} from "./models/credentials-response-edge-api-get-credentials.js";
 export {
   crowdStrikeAidrContentSecurityDtoSchema,
   type CrowdStrikeAidrContentSecurityDto,
@@ -385,11 +403,20 @@ export {
   type DiscoveryIntegrationPatchDto,
 } from "./models/discovery-integration-patch-dto.js";
 export { edgeCredentialsSchema, type EdgeCredentials } from "./models/edge-credentials.js";
-export { edgeCredentials2Schema, type EdgeCredentials2 } from "./models/edge-credentials2.js";
+export {
+  edgeCredentialsCredentialsResponseSchema,
+  type EdgeCredentialsCredentialsResponse,
+} from "./models/edge-credentials-credentials-response.js";
 export { entitySchema, type Entity } from "./models/unions/entity.js";
 export { entityMetaDtoSchema, type EntityMetaDto } from "./models/entity-meta-dto.js";
-export { entityMetaDto1Schema, type EntityMetaDto1 } from "./models/entity-meta-dto1.js";
-export { entityMetaDto2Schema, type EntityMetaDto2 } from "./models/entity-meta-dto2.js";
+export {
+  entityMetaDtoGetPolicyDtoSchema,
+  type EntityMetaDtoGetPolicyDto,
+} from "./models/entity-meta-dto-get-policy-dto.js";
+export {
+  entityMetaDtoGetPolicyDtoVariantXsdrvtSchema,
+  type EntityMetaDtoGetPolicyDtoVariantXsdrvt,
+} from "./models/entity-meta-dto-get-policy-dto-variant-xsdrvt.js";
 export { entityPatchDtoSchema, type EntityPatchDto } from "./models/entity-patch-dto.js";
 export {
   entityAembitCloudSsoIdentityProviderApiSchema,
@@ -402,10 +429,36 @@ export { eventMetaDtoSchema, type EventMetaDto } from "./models/event-meta-dto.j
 export { eventNetworkDtoSchema, type EventNetworkDto } from "./models/event-network-dto.js";
 export { eventOutcomeDtoSchema, type EventOutcomeDto } from "./models/event-outcome-dto.js";
 export { eventResultDtoSchema, type EventResultDto } from "./models/event-result-dto.js";
-export { eventResultDto2Schema, type EventResultDto2 } from "./models/event-result-dto2.js";
+export {
+  eventResultDtoAuditLogDtoSchema,
+  type EventResultDtoAuditLogDto,
+} from "./models/event-result-dto-audit-log-dto.js";
 export { gcpAttestationDtoSchema, type GcpAttestationDto } from "./models/gcp-attestation-dto.js";
 export { genericResponseDtoSchema, type GenericResponseDto } from "./models/generic-response-dto.js";
-export { genericResponseDto1Schema, type GenericResponseDto1 } from "./models/generic-response-dto1.js";
+export {
+  genericResponseDtoErrorSchema,
+  type GenericResponseDtoError,
+} from "./models/generic-response-dto-error.js";
+export {
+  genericResponseDtoEdgeApiAuthSchema,
+  type GenericResponseDtoEdgeApiAuth,
+} from "./models/generic-response-dto-edge-api-auth.js";
+export {
+  genericResponseDtoEdgeApiGetCredentialsSchema,
+  type GenericResponseDtoEdgeApiGetCredentials,
+} from "./models/generic-response-dto-edge-api-get-credentials.js";
+export {
+  genericResponseDtoGetSignonPolicySchema,
+  type GenericResponseDtoGetSignonPolicy,
+} from "./models/generic-response-dto-get-signon-policy.js";
+export {
+  genericResponseDtoPutSsoSignonPolicySchema,
+  type GenericResponseDtoPutSsoSignonPolicy,
+} from "./models/generic-response-dto-put-sso-signon-policy.js";
+export {
+  genericResponseDtoPutMfaSignonPolicySchema,
+  type GenericResponseDtoPutMfaSignonPolicy,
+} from "./models/generic-response-dto-put-mfa-signon-policy.js";
 export {
   geoIpAccessConditionDtoSchema,
   type GeoIpAccessConditionDto,
@@ -437,11 +490,14 @@ export {
 } from "./models/identity-token-attestation-dto.js";
 export { integrationSchema, type Integration } from "./models/unions/integration.js";
 export { integrationDtoSchema, type IntegrationDto } from "./models/integration-dto.js";
-export { integrationDto2Schema, type IntegrationDto2 } from "./models/integration-dto2.js";
 export {
   integrationDtoIntegrationListDtoSchema,
   type IntegrationDtoIntegrationListDto,
 } from "./models/integration-dto-integration-list-dto.js";
+export {
+  integrationDtoAccessConditionDtoSchema,
+  type IntegrationDtoAccessConditionDto,
+} from "./models/integration-dto-access-condition-dto.js";
 export { integrationPatchDtoSchema, type IntegrationPatchDto } from "./models/integration-patch-dto.js";
 export { integrationV2DtoSchema, type IntegrationV2Dto } from "./models/unions/integration-v2-dto.js";
 export {
@@ -505,9 +561,9 @@ export {
   policyCredentialProviderMappingTypesSchema,
 } from "./models/policy-credential-provider-mapping-types.js";
 export {
-  PolicyCredentialProviderMappingTypes2,
-  policyCredentialProviderMappingTypes2Schema,
-} from "./models/policy-credential-provider-mapping-types2.js";
+  PolicyCredentialProviderMappingTypesPolicyCredentialMappingDto,
+  policyCredentialProviderMappingTypesPolicyCredentialMappingDtoSchema,
+} from "./models/policy-credential-provider-mapping-types-policy-credential-mapping-dto.js";
 export { policyDtoSchema, type PolicyDto } from "./models/policy-dto.js";
 export { policyExternalDtoSchema, type PolicyExternalDto } from "./models/policy-external-dto.js";
 export { policyListDtoSchema, type PolicyListDto } from "./models/policy-list-dto.js";
@@ -599,17 +655,17 @@ export {
 export { sensorsDtoSchema, type SensorsDto } from "./models/sensors-dto.js";
 export { serverWorkloadDetailsSchema, type ServerWorkloadDetails } from "./models/server-workload-details.js";
 export {
-  serverWorkloadDetails1Schema,
-  type ServerWorkloadDetails1,
-} from "./models/server-workload-details1.js";
+  serverWorkloadDetailsCredentialsRequestSchema,
+  type ServerWorkloadDetailsCredentialsRequest,
+} from "./models/server-workload-details-credentials-request.js";
 export {
   serverWorkloadExternalDtoSchema,
   type ServerWorkloadExternalDto,
 } from "./models/server-workload-external-dto.js";
 export {
-  serverWorkloadExternalDto1Schema,
-  type ServerWorkloadExternalDto1,
-} from "./models/server-workload-external-dto1.js";
+  serverWorkloadExternalDtoPolicyExternalDtoSchema,
+  type ServerWorkloadExternalDtoPolicyExternalDto,
+} from "./models/server-workload-external-dto-policy-external-dto.js";
 export {
   serverWorkloadListDtoSchema,
   type ServerWorkloadListDto,
@@ -658,9 +714,15 @@ export {
 } from "./models/time-access-condition-timezone-dto.js";
 export { tokenDtoSchema, type TokenDto } from "./models/token-dto.js";
 export { TransportProtocol, transportProtocolSchema } from "./models/transport-protocol.js";
-export { TransportProtocol2, transportProtocol2Schema } from "./models/transport-protocol2.js";
+export {
+  TransportProtocolServerWorkloadDetails,
+  transportProtocolServerWorkloadDetailsSchema,
+} from "./models/transport-protocol-server-workload-details.js";
 export { trustProviderDtoSchema, type TrustProviderDto } from "./models/trust-provider-dto.js";
-export { trustProviderDto2Schema, type TrustProviderDto2 } from "./models/trust-provider-dto2.js";
+export {
+  trustProviderDtoAgentControllerDtoSchema,
+  type TrustProviderDtoAgentControllerDto,
+} from "./models/trust-provider-dto-agent-controller-dto.js";
 export { trustProviderItemDtoSchema, type TrustProviderItemDto } from "./models/trust-provider-item-dto.js";
 export { trustProviderListDtoSchema, type TrustProviderListDto } from "./models/trust-provider-list-dto.js";
 export {
@@ -688,7 +750,10 @@ export {
   trustProviderSecretTypeSchema,
 } from "./models/trust-provider-secret-type.js";
 export { userAgentDtoSchema, type UserAgentDto } from "./models/user-agent-dto.js";
-export { userAgentDto2Schema, type UserAgentDto2 } from "./models/user-agent-dto2.js";
+export {
+  userAgentDtoAuditClientDtoSchema,
+  type UserAgentDtoAuditClientDto,
+} from "./models/user-agent-dto-audit-client-dto.js";
 export { userDtoSchema, type UserDto } from "./models/user-dto.js";
 export { userListDtoSchema, type UserListDto } from "./models/user-list-dto.js";
 export { userPatchDtoSchema, type UserPatchDto } from "./models/user-patch-dto.js";
@@ -700,24 +765,30 @@ export {
 } from "./models/wiz-access-condition-dto.js";
 export { wizIntegrationDtoSchema, type WizIntegrationDto } from "./models/wiz-integration-dto.js";
 export { workloadExternalDtoSchema, type WorkloadExternalDto } from "./models/workload-external-dto.js";
-export { workloadExternalDto1Schema, type WorkloadExternalDto1 } from "./models/workload-external-dto1.js";
-export { workloadExternalDto3Schema, type WorkloadExternalDto3 } from "./models/workload-external-dto3.js";
+export {
+  workloadExternalDtoPolicyDtoSchema,
+  type WorkloadExternalDtoPolicyDto,
+} from "./models/workload-external-dto-policy-dto.js";
+export {
+  workloadExternalDtoPolicyDtoVariantEvtsdySchema,
+  type WorkloadExternalDtoPolicyDtoVariantEvtsdy,
+} from "./models/workload-external-dto-policy-dto-variant-evtsdy.js";
 export {
   workloadServiceAuthenticationDtoSchema,
   type WorkloadServiceAuthenticationDto,
 } from "./models/workload-service-authentication-dto.js";
 export {
-  workloadServiceAuthenticationDto2Schema,
-  type WorkloadServiceAuthenticationDto2,
-} from "./models/workload-service-authentication-dto2.js";
+  workloadServiceAuthenticationDtoWorkloadServiceEndpointDtoSchema,
+  type WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto,
+} from "./models/workload-service-authentication-dto-workload-service-endpoint-dto.js";
 export {
   workloadServiceEndpointDtoSchema,
   type WorkloadServiceEndpointDto,
 } from "./models/workload-service-endpoint-dto.js";
 export {
-  workloadServiceEndpointDto2Schema,
-  type WorkloadServiceEndpointDto2,
-} from "./models/workload-service-endpoint-dto2.js";
+  workloadServiceEndpointDtoServerWorkloadExternalDtoSchema,
+  type WorkloadServiceEndpointDtoServerWorkloadExternalDto,
+} from "./models/workload-service-endpoint-dto-server-workload-external-dto.js";
 
 export {
   CoreError as AembitError,

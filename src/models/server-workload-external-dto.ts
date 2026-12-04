@@ -2,10 +2,10 @@ import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import { tagDtoInternalSchema, tagDtoSchema, type TagDto } from "./tag-dto.js";
 import {
-  workloadServiceEndpointDto2InternalSchema,
-  workloadServiceEndpointDto2Schema,
-  type WorkloadServiceEndpointDto2,
-} from "./workload-service-endpoint-dto2.js";
+  workloadServiceEndpointDtoServerWorkloadExternalDtoInternalSchema,
+  workloadServiceEndpointDtoServerWorkloadExternalDtoSchema,
+  type WorkloadServiceEndpointDtoServerWorkloadExternalDto,
+} from "./workload-service-endpoint-dto-server-workload-external-dto.js";
 
 /** Individual Server Workload */
 export type ServerWorkloadExternalDto = {
@@ -24,7 +24,7 @@ export type ServerWorkloadExternalDto = {
   /** ID of the Resource Set in which this Access Entity exists */
   resourceSet: string;
   /** Service Endpoint of the Server Workload */
-  serviceEndpoint: WorkloadServiceEndpointDto2;
+  serviceEndpoint: WorkloadServiceEndpointDtoServerWorkloadExternalDto;
   /** Type of Server Workload */
   type?: string | null;
   /** Access Policies associated with this Server Workload */
@@ -42,7 +42,7 @@ const serverWorkloadExternalDtoProperties: s.Shape<ServerWorkloadExternalDto> = 
   createdBy: s.optionalNullable(s.string()),
   modifiedBy: s.optionalNullable(s.string()),
   resourceSet: s.string(),
-  serviceEndpoint: workloadServiceEndpointDto2InternalSchema,
+  serviceEndpoint: workloadServiceEndpointDtoServerWorkloadExternalDtoInternalSchema,
   type: s.optionalNullable(s.string()),
   accessPolicyCount: s.optional(s.int()),
 };
@@ -55,6 +55,6 @@ export const serverWorkloadExternalDtoSchema: Schema<ServerWorkloadExternalDto> 
     ...serverWorkloadExternalDtoProperties,
     name: s.string().check(s.minLength(1), s.maxLength(128)),
     tags: s.optionalNullable(s.array(s.lazy(() => tagDtoSchema))),
-    serviceEndpoint: workloadServiceEndpointDto2Schema,
+    serviceEndpoint: workloadServiceEndpointDtoServerWorkloadExternalDtoSchema,
   }),
 );
